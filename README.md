@@ -79,12 +79,3 @@ docker run --rm -i preza/tc-easy:latest
 Все задачи используют вложенную glibc 2.34 с отключённым safe-linking.
 Успешная эксплуатация должна только получить флаг; интерактивный шелл
 задачами не предусмотрен.
-
-## Проверка
-
-Из корня репозитория:
-
-```bash
-python3 solutions/test_all.py
-python3 solutions/test_all.py --docker
-```
