@@ -1,0 +1,117 @@
+# Сборка всех образов: docker compose build
+# Запуск всех TCP-серверов: docker compose up -d
+# Остановка: docker compose down
+#
+# У каждого сервиса один общий порт. Каждое входящее TCP-соединение
+# запускает отдельный процесс задачи (socat ... fork), поэтому участники
+# подключаются к одному ip:port.
+services:
+  tc-easy:
+    build: ./type_confusion/easy
+    image: preza/tc-easy:latest
+    restart: unless-stopped
+    ports:
+      - "30001:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  tc-medium:
+    build: ./type_confusion/medium
+    image: preza/tc-medium:latest
+    restart: unless-stopped
+    ports:
+      - "30002:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  uaf-easy:
+    build: ./use_after_free/easy
+    image: preza/uaf-easy:latest
+    restart: unless-stopped
+    ports:
+      - "30003:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  uaf-medium:
+    build: ./use_after_free/medium
+    image: preza/uaf-medium:latest
+    restart: unless-stopped
+    ports:
+      - "30004:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  uaf-hard:
+    build: ./use_after_free/hard
+    image: preza/uaf-hard:latest
+    restart: unless-stopped
+    ports:
+      - "30005:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  ho-easy:
+    build: ./heap_overflow/easy
+    image: preza/ho-easy:latest
+    restart: unless-stopped
+    ports:
+      - "30006:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  ho-medium:
+    build: ./heap_overflow/medium
+    image: preza/ho-medium:latest
+    restart: unless-stopped
+    ports:
+      - "30007:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  ho-hard:
+    build: ./heap_overflow/hard
+    image: preza/ho-hard:latest
+    restart: unless-stopped
+    ports:
+      - "30008:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  df-easy:
+    build: ./double_free/easy
+    image: preza/df-easy:latest
+    restart: unless-stopped
+    ports:
+      - "30009:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
+
+  df-medium:
+    build: ./double_free/medium
+    image: preza/df-medium:latest
+    restart: unless-stopped
+    ports:
+      - "30010:5000"
+    entrypoint:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork,backlog=128
+      - EXEC:/opt/glibc-2.34/ld-linux-x86-64.so.2 --library-path /opt/glibc-2.34 /challenge/task
